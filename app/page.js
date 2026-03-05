@@ -11,9 +11,17 @@ export const metadata = {
   description: 'Find apartments and rental properties in Limuru, Kiambu County, Kenya.',
 };
 
+// Required because this page reads searchParams (a request-time value)
+export const dynamic = 'force-dynamic';
+
 export default async function ApartmentsPage({ searchParams }) {
-  const apartments = await getAllApartments();
-  const q = (searchParams?.q ?? '').toLowerCase();
+ // Run Firestore fetch and searchParams resolution at the same time
+  const [apartments, params] = await Promise.all([
+    getAllApartments(),
+    searchParams,
+  ]);
+  const q = (params?.q ?? '').toLowerCase();
+
 
   const results = apartments.filter(L => {
     if (!q) return true;
