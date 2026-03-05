@@ -1,6 +1,6 @@
 // app/page.js  →  URL: /
-// This is the Apartments home page
-import { LISTINGS } from '@/lib/listings';
+
+import { getAllApartments } from '@/lib/firebase';
 import Shell from '@/components/Shell';
 import TopSearch from '@/components/TopSearch';
 import BizCard from '@/components/BizCard';
@@ -11,17 +11,16 @@ export const metadata = {
   description: 'Find apartments and rental properties in Limuru, Kiambu County, Kenya.',
 };
 
-export default function ApartmentsPage({ searchParams }) {
-  // Read the ?q= search query from the URL
+export default async function ApartmentsPage({ searchParams }) {
+  const apartments = await getAllApartments();
   const q = (searchParams?.q ?? '').toLowerCase();
 
-  // Filter listings based on the search query
-  const results = LISTINGS.filter(L => {
+  const results = apartments.filter(L => {
     if (!q) return true;
     return (
       L.name.toLowerCase().includes(q) ||
       L.cat.toLowerCase().includes(q) ||
-      L.tags.some(t => t.toLowerCase().includes(q))
+      (L.tags ?? []).some(t => t.toLowerCase().includes(q))
     );
   });
 
@@ -29,14 +28,11 @@ export default function ApartmentsPage({ searchParams }) {
     <Shell>
       <TopSearch />
       <div style={{ background: '#fff' }}>
-        {/* Result count */}
         <div style={{ padding: '8px 16px', borderBottom: '1px solid #f0f0f0', background: '#fafafa' }}>
           <span style={{ fontSize: 12, color: '#888' }}>
             {results.length} result{results.length !== 1 ? 's' : ''} · Limuru, Kenya
           </span>
         </div>
-
-        {/* No results */}
         {results.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px 24px' }}>
             <div style={{ fontSize: 48, marginBottom: 12 }}>🏘️</div>
@@ -46,7 +42,9 @@ export default function ApartmentsPage({ searchParams }) {
             <p style={{ fontSize: 14, color: '#888' }}>Try a different search term</p>
           </div>
         ) : (
-          results.map((L, i) => <BizCard key={L.id} L={L} type="apartments" idx={i} />)
+          results.map((L, i) => (
+            <BizCard key={L.id} L={L} type="apartments" idx={i} />
+          ))
         )}
       </div>
       <SocialFooter />

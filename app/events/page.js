@@ -1,5 +1,6 @@
 // app/events/page.js  →  URL: /events
-import { EVENTS } from '@/lib/events';
+
+import { getAllEvents } from '@/lib/firebase';
 import Shell from '@/components/Shell';
 import TopSearch from '@/components/TopSearch';
 import BizCard from '@/components/BizCard';
@@ -10,17 +11,21 @@ export const metadata = {
   description: 'Discover events, markets and activities in Limuru, Kiambu County, Kenya.',
 };
 
-export default function EventsPage() {
+export default async function EventsPage() {
+  const events = await getAllEvents();
+
   return (
     <Shell>
       <TopSearch />
       <div style={{ background: '#fff' }}>
         <div style={{ padding: '8px 16px', borderBottom: '1px solid #f0f0f0', background: '#fafafa' }}>
           <span style={{ fontSize: 12, color: '#888' }}>
-            {EVENTS.length} event{EVENTS.length !== 1 ? 's' : ''} · Limuru, Kenya
+            {events.length} event{events.length !== 1 ? 's' : ''} · Limuru, Kenya
           </span>
         </div>
-        {EVENTS.map((E, i) => <BizCard key={E.id} L={E} type="events" idx={i} />)}
+        {events.map((E, i) => (
+          <BizCard key={E.id} L={E} type="events" idx={i} />
+        ))}
       </div>
       <SocialFooter />
     </Shell>

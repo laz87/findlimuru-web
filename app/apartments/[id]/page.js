@@ -1,36 +1,37 @@
 // app/apartments/[id]/page.js  →  URL: /apartments/brantfold  etc.
+
 import { notFound } from 'next/navigation';
-import { LISTINGS } from '@/lib/listings';
+import { getAllApartments, getApartmentById } from '@/lib/firebase';
 import Shell from '@/components/Shell';
 import DetailView from '@/components/DetailView';
 import SocialFooter from '@/components/SocialFooter';
 
-// Tell Next.js all valid IDs at build time (for static export)
 export async function generateStaticParams() {
-  return LISTINGS.map(l => ({ id: l.id }));
+  const apartments = await getAllApartments();
+  return apartments.map(a => ({ id: a.id }));
 }
 
-// Unique SEO title + image for each apartment page
 export async function generateMetadata({ params }) {
-  const listing = LISTINGS.find(l => l.id === params.id);
-  if (!listing) return { title: 'Not Found' };
+  const apartment = await getApartmentById(params.id);
+  if (!apartment) return { title: 'Not Found' };
   return {
-    title: `${listing.name} – Limuru Apartments | FindLimuru`,
-    description: listing.desc,
-    openGraph: { images: [listing.img] },
+    title: `${apartment.name} – Limuru Apartments | FindLimuru`,
+    description: apartment.desc,
+    openGraph: { images: [apartment.img] },
   };
 }
 
-export default function ApartmentDetailPage({ params }) {
-  const listing = LISTINGS.find(l => l.id === params.id);
-  if (!listing) notFound();
+export default async function ApartmentDetailPage({ params }) {
+  const apartment = await getApartmentById(params.id);
+  if (!apartment) notFound();
 
-  const similar = LISTINGS.filter(l => l.id !== params.id).slice(0, 3);
+  const allApartments = await getAllApartments();
+  const similar = allApartments.filter(a => a.id !== params.id).slice(0, 3);
 
   return (
     <Shell>
       <DetailView
-        item={listing}
+        item={apartment}
         backHref="/"
         similar={similar}
         type="apartments"
