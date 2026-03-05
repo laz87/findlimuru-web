@@ -4,7 +4,6 @@
 import { useState } from 'react';
 import Header from '@/components/Header';
 import SideMenu from '@/components/SideMenu';
-import TabBar from '@/components/TabBar';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
 
 export default function Shell({ children, showSearch = false }) {
@@ -16,7 +15,6 @@ export default function Shell({ children, showSearch = false }) {
       <main style={{ flex: 1 }}>
         {children}
       </main>
-      <TabBar />
       <WhatsAppFloat />
     </>
   );
