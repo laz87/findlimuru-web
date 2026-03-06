@@ -81,9 +81,12 @@ export default function BizCard({ L, type = 'apartments', idx = 0 }) {
 
         {/* Open / Closed status */}
         <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-          <span style={{ fontSize: 12, fontWeight: 600, color: L.isOpen ? '#008a00' : '#c00' }}>
-            {L.isOpen ? 'Open' : 'Closed'}
-          </span>
+          
+      {L.isOpen !== undefined && (
+        <span style={{ fontSize: 12, fontWeight: 600, color: L.isOpen ? '#008a00' : '#c00' }}>
+          {L.isOpen ? 'Open' : 'Closed'}
+        </span>
+      )}
           <span style={{ fontSize: 12, color: '#999' }}>· {L.hours ?? ''}</span>
         </div>
 
