@@ -12,21 +12,24 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const event = await getEventById(params.id);
+  const { id } = await params;
+  const event = await getEventById(id);
   if (!event) return { title: 'Not Found' };
   return {
-    title: `${event.name} – Limuru Events | FindLimuru`,
+    // fixed added string concatenation
+    title: event.name + ' – Limuru Events | FindLimuru',
     description: event.desc,
     openGraph: { images: [event.img] },
   };
 }
 
 export default async function EventDetailPage({ params }) {
-  const event = await getEventById(params.id);
+  const { id } = await params;
+  const event = await getEventById(id);
   if (!event) notFound();
 
   const allEvents = await getAllEvents();
-  const similar = allEvents.filter(e => e.id !== params.id).slice(0, 3);
+  const similar = allEvents.filter(e => e.id !== id).slice(0, 3);
 
   return (
     <Shell>
