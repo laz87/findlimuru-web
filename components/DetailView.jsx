@@ -76,8 +76,9 @@ export default function DetailView({ item, backHref, similar = [], type = 'apart
         <h2 style={{ fontFamily: "'Sora', sans-serif", fontSize: 15, fontWeight: 700, marginBottom: 8 }}>About</h2>
         <p style={{ fontSize: 14, color: '#444', lineHeight: 1.8 }}>{L.desc}</p>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 12 }}>
-          {L.tags.map(t => (
-            <span key={t} style={{ background: '#f0f0f0', borderRadius: 6, padding: '3px 9px', fontSize: 12, color: '#555' }}>{t}</span>
+      // ✅ FIXED — safe fallback to empty array
+      {(L.tags ?? []).map(t => (      
+        <span key={t} style={{ background: '#f0f0f0', borderRadius: 6, padding: '3px 9px', fontSize: 12, color: '#555' }}>{t}</span>
           ))}
         </div>
       </div>
@@ -113,7 +114,8 @@ export default function DetailView({ item, backHref, similar = [], type = 'apart
       </div>
 
       {/* Reviews */}
-      {L.reviews.length > 0 && (
+          // ✅ FIXED
+    {(L.reviews ?? []).length > 0 && (
         <>
           <div style={{ height: 8, background: '#f5f5f5' }} />
           <div style={{ padding: '16px' }}>

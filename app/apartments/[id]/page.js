@@ -12,21 +12,24 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const apartment = await getApartmentById(params.id);
+   const { id } = await params;
+  const apartment = await getApartmentById(id);
   if (!apartment) return { title: 'Not Found' };
   return {
-    title: `${apartment.name} – Limuru Apartments | FindLimuru`,
+   // ✅ FIXED — string concatenation
+title: apartment.name + ' – Limuru Apartments | FindLimuru',
     description: apartment.desc,
     openGraph: { images: [apartment.img] },
   };
 }
 
 export default async function ApartmentDetailPage({ params }) {
-  const apartment = await getApartmentById(params.id);
+   const { id } = await params;
+  const apartment = await getApartmentById(id);
   if (!apartment) notFound();
 
   const allApartments = await getAllApartments();
-  const similar = allApartments.filter(a => a.id !== params.id).slice(0, 3);
+  const similar = allApartments.filter(a => a.id !== id).slice(0, 3);
 
   return (
     <Shell>

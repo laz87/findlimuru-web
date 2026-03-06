@@ -3,15 +3,32 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-export default function TopSearch() {
-  const [search, setSearch] = useState('');
+// If `onChange` prop is provided: filters client-side (used in SSG pages)
+// If no `onChange` prop: pushes to URL (legacy server-side search)
+export default function TopSearch({ value, onChange }) {
+  const [internalSearch, setInternalSearch] = useState('');
   const router = useRouter();
 
-  const handleSearch = () => {
-    if (search.trim()) {
-      router.push(`/?q=${encodeURIComponent(search.trim())}`);
+  // Use controlled value from parent if provided, otherwise use internal state
+  const isControlled = onChange !== undefined;
+  const search = isControlled ? value : internalSearch;
+
+  const handleChange = (val) => {
+    if (isControlled) {
+      onChange(val);
     } else {
-      router.push('/');
+      setInternalSearch(val);
+    }
+  };
+
+  const handleSearch = () => {
+    if (!isControlled) {
+      // Legacy URL-based search (only used if no onChange prop)
+      if (search.trim()) {
+        router.push('/?q=' + encodeURIComponent(search.trim()));
+      } else {
+        router.push('/');
+      }
     }
   };
 
@@ -23,13 +40,13 @@ export default function TopSearch() {
         </svg>
         <input
           value={search}
-          onChange={e => setSearch(e.target.value)}
+          onChange={e => handleChange(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && handleSearch()}
           placeholder="Search apartments, events…"
           style={{ flex: 1, border: 'none', outline: 'none', fontSize: 15, color: '#1a1a1a', background: 'transparent' }}
         />
         {search && (
-          <button onClick={() => setSearch('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#bbb', fontSize: 18, lineHeight: 1 }}>×</button>
+          <button onClick={() => handleChange('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#bbb', fontSize: 18, lineHeight: 1 }}>×</button>
         )}
         <button onClick={handleSearch} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
           <span style={{ fontSize: 11, color: '#006845', fontWeight: 700, borderLeft: '1px solid #e0e0e0', paddingLeft: 10, whiteSpace: 'nowrap' }}>📍 Limuru</span>
