@@ -122,7 +122,8 @@ export default function DetailView({ item, backHref, similar = [], type = 'apart
             <h2 style={{ fontFamily: "'Sora', sans-serif", fontSize: 15, fontWeight: 700, marginBottom: 14 }}>
               {L.rc} Review{L.rc !== 1 ? 's' : ''}
             </h2>
-            {L.reviews.map((rv, i) => (
+            {/* ✅ Use the fallback inside the map too! */}
+          {(L.reviews ?? []).map((rv, i) => (
               <div key={i} style={{ paddingBottom: i < L.reviews.length - 1 ? 14 : 0, marginBottom: i < L.reviews.length - 1 ? 14 : 0, borderBottom: i < L.reviews.length - 1 ? '1px solid #f0f0f0' : 'none' }}>
                 <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 5 }}>
                   <div style={{ width: 34, height: 34, borderRadius: '50%', background: '#006845', color: '#fff', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
