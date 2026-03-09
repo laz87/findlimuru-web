@@ -25,7 +25,7 @@ export default function BizCard({ L, type = 'apartments', idx = 0 }) {
         overflow: 'hidden', background: '#eee', position: 'relative', display: 'block',
       }}>
         <img
-          src={L.img ?? ''}
+          src={L.photoRef || null}
           alt={L.name ?? ''}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
