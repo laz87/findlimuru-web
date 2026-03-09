@@ -15,7 +15,7 @@ export default function DetailView({ item, backHref, similar = [], type = 'apart
 
       {/* Hero image */}
       <div style={{ position: 'relative', height: 225, overflow: 'hidden', background: '#ddd' }}>
-        <img src={L.img} alt={L.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <img src={L.photoRef || null} alt={L.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 55%)' }} />
         <Link href={backHref} style={{
           position: 'absolute', top: 12, left: 12, background: 'rgba(0,0,0,0.4)',
@@ -91,7 +91,7 @@ export default function DetailView({ item, backHref, similar = [], type = 'apart
         <div style={{ borderRadius: 10, overflow: 'hidden', height: 165, marginBottom: 12, border: '1px solid #eee' }}>
           <iframe
             title="map"
-            src={`https://www.openstreetmap.org/export/embed.html?bbox=${L.lng - 0.012}%2C${L.lat - 0.008}%2C${L.lng + 0.012}%2C${L.lat + 0.008}&layer=mapnik&marker=${L.lat}%2C${L.lng}`}
+            src={"https://www.openstreetmap.org/export/embed.html?bbox=" + (L.lng - 0.012) + "%2C" + (L.lat - 0.008) + "%2C" + (L.lng + 0.012) + "%2C" + (L.lat + 0.008) + "&layer=mapnik&marker=" + L.lat + "%2C" + L.lng}
             style={{ width: '100%', height: '100%', border: 'none' }}
           />
         </div>
