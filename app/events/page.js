@@ -6,6 +6,7 @@ import TopSearch from '@/components/TopSearch';
 import BizCard from '@/components/BizCard';
 import SocialFooter from '@/components/SocialFooter';
 
+
 export const metadata = {
   title: 'Events in Limuru | FindLimuru',
   description: 'Discover events, markets and activities in Limuru, Kiambu County, Kenya.',

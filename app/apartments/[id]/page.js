@@ -6,6 +6,8 @@ import Shell from '@/components/Shell';
 import DetailView from '@/components/DetailView';
 import SocialFooter from '@/components/SocialFooter';
 
+export const dynamicParams = false; // this tells Next.js: "any ID not in generateStaticParams should return 404, not crash.
+
 export async function generateStaticParams() {
   const apartments = await getAllApartments();
   return apartments.map(a => ({ id: a.id }));
