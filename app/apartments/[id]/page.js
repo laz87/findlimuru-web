@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
    // ✅ FIXED — string concatenation
 title: apartment.name + ' – Limuru Apartments | FindLimuru',
     description: apartment.desc,
-    openGraph: { images: [apartment.img] },
+    openGraph: { images: [apartment.photoRef] },
   };
 }
 
