@@ -21,8 +21,8 @@ export async function generateMetadata({ params }) {
   return {
     // fixed added string concatenation
     title: event.name + ' – Limuru Events | FindLimuru',
-    description: event.desc,
-    openGraph: { images: [event.img] },
+    description: event.description,
+    openGraph: { images: [event.photoRef] },
   };
 }
 
