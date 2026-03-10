@@ -28,10 +28,9 @@ export async function generateMetadata({ params }) {
 
 export default async function EventDetailPage({ params }) {
   const { id } = await params;
-  const event = await getEventById(id);
-  if (!event) notFound();
-
   const allEvents = await getAllEvents();
+  const event = allEvents.find(e => e.id === id);
+  if (!event) notFound();
   const similar = allEvents.filter(e => e.id !== id).slice(0, 3);
 
   return (
