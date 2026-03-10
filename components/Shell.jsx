@@ -6,7 +6,7 @@ import Header from '@/components/Header';
 import SideMenu from '@/components/SideMenu';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
 
-export default function Shell({ children, showSearch = false }) {
+export default function Shell({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <>
