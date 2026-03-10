@@ -1,9 +1,14 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {  
-    output: "export",  // for static export   
+const nextConfig = {
+  output: "export",
   images: {
-    unoptimized: true,   // required when using output: export
-  domains: ['res.cloudinary.com'],// allow cloudinary images
+    unoptimized: true,
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'res.cloudinary.com',
+      },
+    ],
   },
 };
 

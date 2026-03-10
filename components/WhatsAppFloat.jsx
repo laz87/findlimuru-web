@@ -17,7 +17,7 @@ export default function WhatsAppFloat() {
           <span style={{ position: 'absolute', bottom: -7, right: 20, width: 0, height: 0, borderLeft: '7px solid transparent', borderRight: '7px solid transparent', borderTop: '8px solid #006845' }} />
         </div>
       )}
-      <a href="https://wa.me/254700000000" target="_blank" rel="noopener noreferrer" className="pr"
+      <a href="https://wa.me/254115079443" target="_blank" rel="noopener noreferrer" className="pr"
         onMouseEnter={() => setTip(true)} onMouseLeave={() => setTip(false)}
         style={{ width: 52, height: 52, borderRadius: '50%', background: '#25D366', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 18px rgba(37,211,102,0.5)' }}>
         <svg width="28" height="28" viewBox="0 0 32 32" fill="#fff">
