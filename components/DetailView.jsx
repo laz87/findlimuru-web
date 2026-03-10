@@ -75,10 +75,10 @@ export default function DetailView({ item, backHref, similar = [], type = 'apart
       {/* Action buttons: Call, Directions, WhatsApp, Website */}
       <div style={{ display: 'flex', gap: 8, padding: '14px 16px', overflowX: 'auto', scrollbarWidth: 'none' }}>
         {[
-          { icon: '📞', label: 'Call',       href: L.phone ? `tel:${L.phone}` : '#' },
+          { icon: '📞', label: 'Call',       href: L.phone ? 'tel:' + L.phone : '#' },
           { icon: '🗺️', label: 'Directions', href: `https://www.google.com/maps?q=${L.lat},${L.lng}` },
-          { icon: '💬', label: 'WhatsApp',   href: `https://wa.me/${(L.phone || '').replace(/\D/g, '')}` },
-          { icon: '🌐', label: 'Website',    href: L.web ? `https://${L.web}` : '#' },
+          { icon: '💬', label: 'WhatsApp', href: 'https://wa.me/' + (L.phone || '').replace(/\D/g, '') },
+          { icon: '🌐', label: 'Website',    href: L.web ? 'https://' + L.web : '#' },
         ].map(b => (
           <a key={b.label} href={b.href} target="_blank" rel="noopener noreferrer" className="pr" style={{
             flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
