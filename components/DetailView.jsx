@@ -33,6 +33,27 @@ export default function DetailView({ item, backHref, similar = [], type = 'apart
         </button>
       </div>
 
+        {/* Photo Gallery — horizontal scroll */}
+        {(L.photos ?? []).length > 0 && (
+          <div style={{ 
+            display: 'flex', gap: 8, padding: '12px 16px', 
+            overflowX: 'auto', scrollbarWidth: 'none' 
+          }}>
+            {(L.photos ?? []).map((url, i) => (
+              <img
+                key={i}
+                src={url || null}
+                alt={(L.name ?? '') + ' photo ' + (i + 1)}
+                style={{ 
+                  flexShrink: 0, width: 140, height: 100, 
+                  objectFit: 'cover', borderRadius: 8 
+                }}
+              />
+            ))}
+          </div>
+        )}
+
+
       {/* Name + rating + price */}
       <div style={{ padding: '14px 16px 0' }}>
         <h1 style={{ fontFamily: "'Sora', sans-serif", fontSize: 21, fontWeight: 800, lineHeight: 1.2, marginBottom: 5 }}>
