@@ -20,17 +20,20 @@ export async function generateMetadata({ params }) {
   return {
    // ✅ FIXED — string concatenation
 title: apartment.name + ' – Limuru Apartments | FindLimuru',
-    description: apartment.desc,
+    description: apartment.description,
     openGraph: { images: [apartment.photoRef] },
   };
 }
 
 export default async function ApartmentDetailPage({ params }) {
-   const { id } = await params;
-  const apartment = await getApartmentById(id);
+  const { id } = await params;
+
+  // ONE call instead of two
+  const allApartments = await getAllApartments();
+  const apartment = allApartments.find(a => a.id === id);
+
   if (!apartment) notFound();
 
-  const allApartments = await getAllApartments();
   const similar = allApartments.filter(a => a.id !== id).slice(0, 3);
 
   return (
