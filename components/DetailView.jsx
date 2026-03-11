@@ -173,7 +173,9 @@ export default function DetailView({ item, backHref, similar = [], type = 'apart
               <h2 style={{ fontFamily: "'Sora', sans-serif", fontSize: 15, fontWeight: 700 }}>More Nearby</h2>
               <p style={{ fontSize: 12, color: '#888', marginTop: 2 }}>Limuru Town &amp; Tigoni</p>
             </div>
-            {similar.map((s, i) => <BizCard key={s.id} L={s} type={type} idx={i} />)}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', padding: '12px' }}>
+              {similar.map((s, i) => <BizCard key={s.id} L={s} type={type} idx={i} />)}
+            </div>
           </div>
         </>
       )}
