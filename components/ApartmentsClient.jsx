@@ -36,10 +36,12 @@ export default function ApartmentsClient({ apartments }) {
             </p>
             <p style={{ fontSize: 14, color: '#888' }}>Try a different search term</p>
           </div>
-        ) : (
-          results.map((L, i) => (
-            <BizCard key={L.id} L={L} type="apartments" idx={i} />
-          ))
+       ) : (
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', padding: '12px' }}>
+            {results.map((L, i) => (
+              <BizCard key={L.id} L={L} type="apartments" idx={i} />
+            ))}
+          </div>
         )}
       </div>
     </div>

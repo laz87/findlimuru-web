@@ -24,9 +24,11 @@ export default async function EventsPage() {
             {events.length} event{events.length !== 1 ? 's' : ''} · Limuru, Kenya
           </span>
         </div>
-        {events.map((E, i) => (
-          <BizCard key={E.id} L={E} type="events" idx={i} />
-        ))}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', padding: '12px' }}>
+          {events.map((E, i) => (
+            <BizCard key={E.id} L={E} type="events" idx={i} />
+          ))}
+        </div>
       </div>
       <SocialFooter />
     </Shell>
